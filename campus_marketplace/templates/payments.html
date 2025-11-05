@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Payment Records</h1>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Method</th>
+        <th>Amount Paid</th>
+        <th>Total Price</th>
+        <th>Receipt No</th>
+        <th>SRN</th>
+        <th>Item ID</th>
+    </tr>
+    {% for p in payments %}
+    <tr>
+        <td>{{ p.Payment_ID }}</td>
+        <td>{{ p.Payment_Method }}</td>
+        <td>{{ p.Amount_Paid }}</td>
+        <td>{{ p.Total_Price }}</td>
+        <td>{{ p.Receipt_No }}</td>
+        <td>{{ p.SRN }}</td>
+        <td>{{ p.Item_ID }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('index') }}" class="back-btn">⬅ Back to Home</a>
+</body>
+</html>

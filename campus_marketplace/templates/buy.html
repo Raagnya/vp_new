@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Items for Sale</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      color: #111;
+      margin-top: 30px;
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    table {
+      margin: 40px auto;
+      border-collapse: collapse;
+      width: 90%;
+      background-color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #0078d7;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #eef5ff;
+    }
+
+    .buy-btn {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #005fa3;
+      transform: scale(1.05);
+    }
+
+    .buttons {
+      margin: 30px 0 60px;
+    }
+
+    .action-btn {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 0 10px;
+    }
+
+    .action-btn:hover {
+      background-color: #005fa3;
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      background-color: #333;
+    }
+
+    .back-btn:hover {
+      background-color: #111;
+    }
+  </style>
+</head>
+<body>
+  <h1>Items for Sale</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Condition</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="buttons">
+    <button class="action-btn" onclick="window.location.href='sell.html'">+ Sell Item</button>
+    <button class="action-btn back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+  </div>
+
+  <script>
+    const defaultItems = [
+      { id: 101, name: "Data Science Book", condition: "New", quantity: 4, price: 550 },
+      { id: 102, name: "HP Laptop 15-inch", condition: "Used", quantity: 1, price: 35000 },
+      { id: 103, name: "Casio FX-991 Calculator", condition: "New", quantity: 2, price: 750 },
+      { id: 104, name: "Physics Notes (Sem 1-2)", condition: "Used", quantity: 3, price: 200 },
+      { id: 105, name: "Arduino Starter Kit", condition: "New", quantity: 1, price: 1200 }
+    ];
+
+    // Load stored items
+    const storedItems = JSON.parse(localStorage.getItem('itemsForSale')) || [];
+    const allItems = [...defaultItems, ...storedItems];
+
+    const tableBody = document.querySelector('tbody');
+    tableBody.innerHTML = '';
+
+    allItems.forEach(item => {
+      tableBody.innerHTML += `
+        <tr>
+          <td>${item.id}</td>
+          <td>${item.name}</td>
+          <td>${item.condition}</td>
+          <td>${item.quantity}</td>
+          <td>${item.price}</td>
+          <td><button class="buy-btn">Buy Now</button></td>
+        </tr>
+      `;
+    });
+  </script>
+</body>
+</html>

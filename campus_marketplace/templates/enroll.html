@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enroll</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Student Enrollment</h1>
+
+<form method="POST" action="{{ url_for('enroll') }}" class="enroll-form">
+    <label>SRN:</label>
+    <input type="text" name="srn" required>
+
+    <label>Semester:</label>
+    <input type="number" name="semester" required>
+
+    <label>Course ID:</label>
+    <input type="text" name="courseid" required>
+
+    <button type="submit">Enroll</button>
+</form>
+
+<a href="{{ url_for('academics') }}" class="back-btn">⬅ Back</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul class="flash-messages">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+</body>
+</html>

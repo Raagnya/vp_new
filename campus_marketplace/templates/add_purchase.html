@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Purchase Record</h2>
+<form method="POST" action="/add_purchase" class="p-3 border rounded bg-white shadow-sm">
+    <div class="mb-3">
+        <label>SRN (Buyer)</label>
+        <input type="text" name="srn" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Item ID</label>
+        <input type="number" name="item_id" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Amount Paid (₹)</label>
+        <input type="number" name="amount_paid" class="form-control" step="0.01" required>
+    </div>
+    <button type="submit" class="btn btn-success">Add Purchase</button>
+</form>
+{% endblock %}

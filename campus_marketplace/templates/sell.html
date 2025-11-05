@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sell an Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Sell an Item</h1>
+
+<form method="POST" action="{{ url_for('sell') }}">
+    <label for="item_name">Item Name:</label>
+    <input type="text" name="item_name" id="item_name" required><br><br>
+
+    <label for="item_condition">Item Condition:</label>
+    <select name="item_condition" id="item_condition" required>
+        <option value="New">New</option>
+        <option value="Used">Used</option>
+    </select><br><br>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" name="quantity" id="quantity" min="1" value="1" required><br><br>
+
+    <label for="price">Price:</label>
+    <input type="number" name="price" id="price" step="0.01" min="0" required><br><br>
+
+    <button type="submit">Add Item</button>
+</form>
+
+<a href="{{ url_for('items') }}" class="back-btn">⬅ Back to Items</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul class="flash-messages">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>

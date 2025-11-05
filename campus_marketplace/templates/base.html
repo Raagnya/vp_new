@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title or 'Campus Marketplace' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar">
+        <h2>Campus Connect</h2>
+        <a href="{{ url_for('academics') }}">📘 Academics</a>
+        <a href="{{ url_for('items') }}">💰 Sell & Buy</a>
+        <a href="{{ url_for('purchases') }}">🧾 Purchases</a>
+    </div>
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+</body>
+</html>

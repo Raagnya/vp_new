@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Campus Marketplace & Academics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #eef2ff;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background-color: #2563eb;
+      color: white;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .section {
+      background: white;
+      width: 40%;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .section h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    a.button {
+      display: block;
+      width: 70%;
+      text-align: center;
+      padding: 12px;
+      background-color: #2563eb;
+      color: white;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    a.button:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Welcome to Campus Portal 🌐
+  </header>
+
+  <div class="container">
+    <div class="section">
+      <h2>📘 Academic Portal</h2>
+      <div class="button-container">
+        <a href="/users" class="button">Users</a>
+        <a href="/students" class="button">Students</a>
+        <a href="/tutors" class="button">Tutors</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛍️ Buy & Sell Portal</h2>
+      <div class="button-container">
+        <a href="/items" class="button">Items</a>
+        <a href="/purchases" class="button">Purchases</a>
+        <a href="/payments" class="button">Payments</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

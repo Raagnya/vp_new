@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <style>
+        body { background: #f8fbff; font-family: Arial; text-align: center; }
+        h1 { color: #007bff; margin-top: 30px; }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        th { background: #007bff; color: white; }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>👥 Users Table</h1>
+    <table>
+        <tr>
+            {% for column in users[0].keys() %}
+                <th>{{ column }}</th>
+            {% endfor %}
+        </tr>
+        {% for row in users %}
+        <tr>
+            {% for value in row.values() %}
+                <td>{{ value }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">⬅ Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Available Tutors</h1>
+<table>
+    <tr>
+        <th>SRN</th>
+        <th>Course ID</th>
+        <th>CGPA</th>
+        <th>Department</th>
+        <th>Specialisation</th>
+    </tr>
+    {% for t in tutors %}
+    <tr>
+        <td>{{ t.SRN }}</td>
+        <td>{{ t.Course_ID }}</td>
+        <td>{{ t.Cgpa }}</td>
+        <td>{{ t.Dept }}</td>
+        <td>{{ t.Specialisation }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('academics') }}" class="back-btn">⬅ Back</a>
+</body>
+</html>

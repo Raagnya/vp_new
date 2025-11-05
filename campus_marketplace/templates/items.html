@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Items for Sale</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Items for Sale</h1>
+
+<div class="button-container">
+    <a href="{{ url_for('sell') }}" class="btn">Sell an Item</a>
+    <a href="{{ url_for('purchases') }}" class="btn">Show Purchase Records</a>
+</div>
+
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Condition</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.Item_ID }}</td>
+        <td>{{ item.Item_Name }}</td>
+        <td>{{ item.Item_Condition }}</td>
+        <td>{{ item.Quantity }}</td>
+        <td>{{ item.Price }}</td>
+        <td>
+            {% if item.Quantity > 0 %}
+            <form method="POST" action="{{ url_for('buy', item_id=item.Item_ID) }}">
+                <button type="submit">Buy</button>
+            </form>
+            {% else %}
+            Out of stock
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul class="flash-messages">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>

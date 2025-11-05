@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Purchase Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>My Purchase Records</h1>
+
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>Purchase ID</th>
+        <th>Item ID</th>
+        <th>Amount Paid</th>
+    </tr>
+    {% for record in records %}
+    <tr>
+        <td>{{ record.Purchase_ID }}</td>
+        <td>{{ record.Item_ID }}</td>
+        <td>{{ record.Amount_Paid }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('items') }}" class="back-btn">⬅ Back to Items</a>
+
+</body>
+</html>

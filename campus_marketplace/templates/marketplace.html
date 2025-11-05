@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buy & Sell Platform</title>
+    <style>
+        body { font-family: Arial; background: #fafafa; text-align: center; }
+        table { margin: 20px auto; border-collapse: collapse; width: 80%; }
+        th, td { border: 1px solid #ccc; padding: 10px; }
+        th { background: #28a745; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Buy & Sell Platform</h1>
+    <table>
+        <tr>
+            <th>Item ID</th>
+            <th>Item Name</th>
+            <th>Price</th>
+            <th>Stock Quantity</th>
+            <th>Seller ID</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.Item_ID }}</td>
+            <td>{{ item.Item_Name }}</td>
+            <td>{{ item.Price }}</td>
+            <td>{{ item.Stock_Quantity }}</td>
+            <td>{{ item.Seller_ID }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Item</title>
+    <style>
+        body { font-family: Arial; background: #f4f8ff; text-align: center; }
+        form { margin-top: 50px; }
+        input {
+            margin: 8px;
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #0056b3; }
+        a { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Add New Item</h1>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Item Name" required><br>
+        <input type="number" name="price" placeholder="Price" required><br>
+        <input type="number" name="stock" placeholder="Stock Quantity" required><br>
+        <input type="text" name="seller_id" placeholder="Seller ID" required><br>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

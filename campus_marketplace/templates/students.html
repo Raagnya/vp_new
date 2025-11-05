@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Registered Students</h1>
+<table>
+    <tr>
+        <th>SRN</th>
+        <th>Semester</th>
+        <th>Course ID</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.SRN }}</td>
+        <td>{{ s.Semester }}</td>
+        <td>{{ s.CourseID }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('academics') }}" class="back-btn">⬅ Back</a>
+</body>
+</html>
